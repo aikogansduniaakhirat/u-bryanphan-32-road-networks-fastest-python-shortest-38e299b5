@@ -100,14 +100,13 @@ def solve(buf):
 
 
 def main():
-    names = [f for f in os.listdir(INDIR) if f.endswith(".in")]
-    name = names[0]
-    with open(os.path.join(INDIR, name), "rb") as fh:
-        buf = fh.read()
-    out = solve(buf)
-    stem = name[:-3]
-    with open(os.path.join(OUTDIR, stem + ".out"), "wb") as fh:
-        fh.write(out.encode("utf-8"))
+    names = sorted(f for f in os.listdir(INDIR) if f.endswith(".in"))
+    for name in names:                    # a test holds exactly one .in file
+        with open(os.path.join(INDIR, name), "rb") as fh:
+            buf = fh.read()
+        out = solve(buf)
+        with open(os.path.join(OUTDIR, name[:-3] + ".out"), "wb") as fh:
+            fh.write(out.encode("utf-8"))
 
 
 if __name__ == "__main__":
